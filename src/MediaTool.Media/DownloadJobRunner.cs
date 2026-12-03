@@ -18,6 +18,20 @@ public sealed class DownloadJobRunner(
 
     public async Task RunAsync(Guid jobId, DownloadRequest request, CancellationToken cancellationToken)
     {
+        _metrics?.DownloadStarted(request.Option);
+        try
+        {
+            await RunCoreAsync(jobId, request, cancellationToken);
+        }
+        finally
+        {
+            _metrics?.DownloadEnded();
+        }
+    }
+
+    private async Task RunCoreAsync(Guid jobId, DownloadRequest request, CancellationToken cancellationToken)
+    {
+        var started = System.Diagnostics.Stopwatch.StartNew();
         if (request.Option.ExceedsLimit)
         {
             Fail(jobId, MediaError.TooLarge);
@@ -45,6 +59,7 @@ public sealed class DownloadJobRunner(
             if (request.Option.Mp3BitrateKbps is { } kbps)
             {
                 await _ffmpeg.ConvertToMp3Async(output.Path, kbps, cancellationToken);
+                _metrics?.Mp3Converted(kbps);
                 output = temp.FindOutput(jobId);
                 if (output is null)
                 {
@@ -82,12 +97,14 @@ public sealed class DownloadJobRunner(
                 FileSizeBytes = output.SizeBytes,
                 DownloadName = downloadName,
             });
+            _metrics?.DownloadCompleted(request.Option, output.SizeBytes, started.Elapsed);
             logger.LogInformation("Job {JobId}: finished {Path} ({Size} bytes)", jobId, output.Path, output.SizeBytes);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
             logger.LogInformation("Job {JobId}: cancelled", jobId);
             store.Update(jobId, s => s with { Status = JobStatus.Cancelled, Message = "Download cancelled." });
+            _metrics?.DownloadFailed("Cancelled");
             DeleteFolder(jobId);
         }
         catch (YtDlpNotFoundException ex)
@@ -110,6 +127,7 @@ public sealed class DownloadJobRunner(
 
     private void Fail(Guid jobId, MediaError error, bool deleteFolder = false)
     {
+        _metrics?.DownloadFailed(error.ToString());
         store.Update(jobId, s => s with
         {
             Status = JobStatus.Failed,

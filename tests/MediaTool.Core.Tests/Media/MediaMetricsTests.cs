@@ -58,11 +58,11 @@ public sealed class MediaMetricsTests : IDisposable
 
         await RunAsync(Hd);
 
-        _collected.Sum("mediatool.downloads.started", "kind", "video").Should().Be(1);
-        _collected.Sum("mediatool.downloads.completed", "kind", "video").Should().Be(1);
-        _collected.Sum("mediatool.downloads.failed").Should().Be(0);
-        _collected.Sum("mediatool.downloads.bytes", "kind", "video").Should().Be(30 * MB);
-        _collected.Count("mediatool.downloads.duration").Should().Be(1);
+        _collected.Sum("downloads.started", "kind", "video").Should().Be(1);
+        _collected.Sum("downloads.completed", "kind", "video").Should().Be(1);
+        _collected.Sum("downloads.failed").Should().Be(0);
+        _collected.Sum("downloads.bytes", "kind", "video").Should().Be(30 * MB);
+        _collected.Count("downloads.duration").Should().Be(1);
     }
 
     [Fact]
@@ -72,8 +72,8 @@ public sealed class MediaMetricsTests : IDisposable
 
         await RunAsync(Mp3);
 
-        _collected.Sum("mediatool.downloads.completed", "kind", "audio").Should().Be(1);
-        _collected.Sum("mediatool.mp3.conversions", "bitrate", "192").Should().Be(1);
+        _collected.Sum("downloads.completed", "kind", "audio").Should().Be(1);
+        _collected.Sum("mp3.conversions", "bitrate", "192").Should().Be(1);
     }
 
     [Fact]
@@ -84,8 +84,8 @@ public sealed class MediaMetricsTests : IDisposable
 
         await RunAsync(Hd);
 
-        _collected.Sum("mediatool.downloads.failed", "reason", nameof(MediaError.Removed)).Should().Be(1);
-        _collected.Sum("mediatool.downloads.completed").Should().Be(0);
+        _collected.Sum("downloads.failed", "reason", nameof(MediaError.Removed)).Should().Be(1);
+        _collected.Sum("downloads.completed").Should().Be(0);
     }
 
     [Fact]
@@ -93,7 +93,7 @@ public sealed class MediaMetricsTests : IDisposable
     {
         await RunAsync(Hd with { ExceedsLimit = true });
 
-        _collected.Sum("mediatool.downloads.failed", "reason", nameof(MediaError.TooLarge)).Should().Be(1);
+        _collected.Sum("downloads.failed", "reason", nameof(MediaError.TooLarge)).Should().Be(1);
     }
 
     [Fact]
@@ -105,7 +105,7 @@ public sealed class MediaMetricsTests : IDisposable
 
         await RunAsync(Hd, cts.Token);
 
-        _collected.Sum("mediatool.downloads.failed", "reason", "Cancelled").Should().Be(1);
+        _collected.Sum("downloads.failed", "reason", "Cancelled").Should().Be(1);
     }
 
     [Fact]
@@ -117,8 +117,8 @@ public sealed class MediaMetricsTests : IDisposable
         _client.DownloadAsync(default!, default!, default!, default).ThrowsAsyncForAnyArgs(new IOException("disk"));
         await RunAsync(Hd);
 
-        _collected.Sum("mediatool.downloads.in_progress").Should().Be(0);
-        _collected.Count("mediatool.downloads.in_progress").Should().Be(4, "each job adds one and removes one");
+        _collected.Sum("downloads.in_progress").Should().Be(0);
+        _collected.Count("downloads.in_progress").Should().Be(4, "each job adds one and removes one");
     }
 
     [Fact]
@@ -130,8 +130,8 @@ public sealed class MediaMetricsTests : IDisposable
         await service.GetMetadataAsync("https://youtu.be/abc");
         await service.GetMetadataAsync("https://vimeo.com/1");
 
-        _collected.Sum("mediatool.previews", "result", "ok").Should().Be(1);
-        _collected.Sum("mediatool.previews", "result", nameof(MediaError.UnsupportedSite)).Should().Be(1);
+        _collected.Sum("previews", "result", "ok").Should().Be(1);
+        _collected.Sum("previews", "result", nameof(MediaError.UnsupportedSite)).Should().Be(1);
     }
 
     [Fact]

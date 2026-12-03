@@ -21,6 +21,13 @@ public sealed class MetadataService(IYtDlpClient client, ILogger<MetadataService
 
     public async Task<MetadataResult> GetMetadataAsync(string? input, CancellationToken cancellationToken = default)
     {
+        var result = await GetCoreAsync(input, cancellationToken);
+        _metrics?.Preview(result.Error);
+        return result;
+    }
+
+    private async Task<MetadataResult> GetCoreAsync(string? input, CancellationToken cancellationToken)
+    {
         var validation = UrlValidator.Validate(input);
         if (!validation.IsValid)
         {
