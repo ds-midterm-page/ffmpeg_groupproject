@@ -76,4 +76,13 @@
   <data name="Error.ToolMissing" xml:space="preserve"><value>Жүктеу құрамдас бөлігі жоқ. MediaTool бағдарламасын қайта орнатыңыз.</value></data>
   <data name="Error.TooLarge" xml:space="preserve"><value>Файл 50 МБ-тан үлкен болады. Төменірек сапаны таңдаңыз немесе бейнені қысқартыңыз.</value></data>
   <data name="Error.Unknown" xml:space="preserve"><value>Бұл бейнені өңдеу кезінде қате шықты. Кейінірек қайталап көріңіз.</value></data>
+  <data name="Nav.Simple" xml:space="preserve"><value>Оңай режим</value></data>
+  <data name="Simple.Title" xml:space="preserve"><value>Оңай жүктеу</value></data>
+  <data name="Simple.Hint" xml:space="preserve"><value>Бейне сілтемесін қойып, үлкен түймені басыңыз.</value></data>
+  <data name="Simple.Button" xml:space="preserve"><value>Бейнені жүктеу</value></data>
+  <data name="Simple.Checking" xml:space="preserve"><value>Сілтеме тексерілуде…</value></data>
+  <data name="Simple.Done" xml:space="preserve"><value>Дайын! Бейне «Жүктеулер» қалтасында.</value></data>
+  <data name="Simple.SaveFallback" xml:space="preserve"><value>Жүктеу басталмаса, осында басыңыз.</value></data>
+  <data name="Simple.TooLarge" xml:space="preserve"><value>Бұл бейне тым ұзақ (файл 50 МБ-тан үлкен болады).</value></data>
+  <data name="Simple.Quality" xml:space="preserve"><value>Сапасы: {0}</value></data>
 </root>

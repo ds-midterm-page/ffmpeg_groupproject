@@ -76,4 +76,13 @@
   <data name="Error.ToolMissing" xml:space="preserve"><value>The downloader component is missing. Please reinstall MediaTool.</value></data>
   <data name="Error.TooLarge" xml:space="preserve"><value>This file would be larger than 50 MB. Pick a lower quality or trim the video.</value></data>
   <data name="Error.Unknown" xml:space="preserve"><value>Something went wrong while reading this video. Please try again later.</value></data>
+  <data name="Nav.Simple" xml:space="preserve"><value>Easy mode</value></data>
+  <data name="Simple.Title" xml:space="preserve"><value>Easy download</value></data>
+  <data name="Simple.Hint" xml:space="preserve"><value>Paste a video link and press the big button.</value></data>
+  <data name="Simple.Button" xml:space="preserve"><value>Download video</value></data>
+  <data name="Simple.Checking" xml:space="preserve"><value>Checking the link…</value></data>
+  <data name="Simple.Done" xml:space="preserve"><value>Done! The video is in your Downloads folder.</value></data>
+  <data name="Simple.SaveFallback" xml:space="preserve"><value>If the download did not start, click here.</value></data>
+  <data name="Simple.TooLarge" xml:space="preserve"><value>This video is too long to download here (the file would be over 50 MB).</value></data>
+  <data name="Simple.Quality" xml:space="preserve"><value>Quality: {0}</value></data>
 </root>

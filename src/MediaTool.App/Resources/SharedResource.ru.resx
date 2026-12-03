@@ -76,4 +76,13 @@
   <data name="Error.ToolMissing" xml:space="preserve"><value>Отсутствует компонент загрузки. Переустановите MediaTool.</value></data>
   <data name="Error.TooLarge" xml:space="preserve"><value>Файл получится больше 50 МБ. Выберите качество пониже или обрежьте видео.</value></data>
   <data name="Error.Unknown" xml:space="preserve"><value>Не удалось обработать это видео. Попробуйте позже.</value></data>
+  <data name="Nav.Simple" xml:space="preserve"><value>Простой режим</value></data>
+  <data name="Simple.Title" xml:space="preserve"><value>Простое скачивание</value></data>
+  <data name="Simple.Hint" xml:space="preserve"><value>Вставьте ссылку на видео и нажмите большую кнопку.</value></data>
+  <data name="Simple.Button" xml:space="preserve"><value>Скачать видео</value></data>
+  <data name="Simple.Checking" xml:space="preserve"><value>Проверяем ссылку…</value></data>
+  <data name="Simple.Done" xml:space="preserve"><value>Готово! Видео в папке «Загрузки».</value></data>
+  <data name="Simple.SaveFallback" xml:space="preserve"><value>Если скачивание не началось, нажмите здесь.</value></data>
+  <data name="Simple.TooLarge" xml:space="preserve"><value>Это видео слишком длинное (файл получится больше 50 МБ).</value></data>
+  <data name="Simple.Quality" xml:space="preserve"><value>Качество: {0}</value></data>
 </root>
