@@ -15,8 +15,10 @@ public sealed record MetadataResult(VideoMetadata? Metadata, MediaError Error, s
 }
 
 /// <summary>Validates a pasted link, asks yt-dlp about it and returns a preview or a plain-language error.</summary>
-public sealed class MetadataService(IYtDlpClient client, ILogger<MetadataService> logger)
+public sealed class MetadataService(IYtDlpClient client, ILogger<MetadataService> logger, MediaMetrics? metrics = null)
 {
+    private readonly MediaMetrics? _metrics = metrics;
+
     public async Task<MetadataResult> GetMetadataAsync(string? input, CancellationToken cancellationToken = default)
     {
         var validation = UrlValidator.Validate(input);

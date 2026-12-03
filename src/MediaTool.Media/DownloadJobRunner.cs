@@ -10,9 +10,11 @@ namespace MediaTool.Media;
 /// strip the sound if the user switched it off, then check the real file size. Any failure deletes the job folder and leaves a plain-language message.
 /// </summary>
 public sealed class DownloadJobRunner(
-    IYtDlpClient client, ITempFileManager temp, IFfmpegRunner ffmpeg, JobStore store, ILogger<DownloadJobRunner> logger)
+    IYtDlpClient client, ITempFileManager temp, IFfmpegRunner ffmpeg, JobStore store, ILogger<DownloadJobRunner> logger,
+    MediaMetrics? metrics = null)
 {
     private readonly IFfmpegRunner _ffmpeg = ffmpeg;
+    private readonly MediaMetrics? _metrics = metrics;
 
     public async Task RunAsync(Guid jobId, DownloadRequest request, CancellationToken cancellationToken)
     {
