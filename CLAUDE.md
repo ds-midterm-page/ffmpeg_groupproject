@@ -35,6 +35,8 @@ tests/
 - Docker app (Linux, yt-dlp + ffmpeg included): `docker compose -f compose.mediatool.yml up --build` → http://localhost:5080
 - Docker tests (all, incl. real downloads): `docker build --target test -t mediatool-test .` then `docker run --rm mediatool-test`
 - `docker-compose.yml` is the separate Python backend + JS frontend; MediaTool uses `compose.mediatool.yml`.
+- Kubernetes (Docker Desktop, Kubernetes enabled): `docker build --target final -t mediatool:local .` then `kubectl apply -k k8s` → app http://localhost:30080, Prometheus http://localhost:30090, Grafana http://localhost:30030 (dashboard "MediaTool"). Remove: `kubectl delete -k k8s`. After rebuilding the image: `kubectl -n mediatool rollout restart deploy/mediatool`.
+- Monitoring: the app exposes `/metrics` (prometheus-net: HTTP metrics + `MediaTool` meter from `MediaMetrics`) and `/healthz`. Metric names in Prometheus: `mediatool_downloads_started|completed|failed|bytes|in_progress`, `mediatool_downloads_duration_bucket`, `mediatool_mp3_conversions`, `mediatool_previews`.
 - Local Windows runs need `src/MediaTool.App/tools/yt-dlp.exe` (not committed) or yt-dlp on PATH.
 - Tests must pass on Windows and Linux: build test paths with `Path.Combine`/`Path.GetTempPath()`, never hard-code `C:\`.
 

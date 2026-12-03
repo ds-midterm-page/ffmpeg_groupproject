@@ -1,0 +1,35 @@
+# Everything for MediaTool on Kubernetes (Docker Desktop):
+#   docker build --target final -t mediatool:local .
+#   kubectl apply -k k8s
+# App: http://localhost:30080   Prometheus: http://localhost:30090   Grafana: http://localhost:30030
+# Remove everything: kubectl delete -k k8s
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: mediatool
+
+resources:
+  - namespace.yaml
+  - mediatool.yaml
+  - prometheus.yaml
+  - grafana.yaml
+
+configMapGenerator:
+  - name: prometheus-config
+    files:
+      - monitoring/prometheus.yml
+  - name: grafana-datasources
+    files:
+      - datasources.yaml=monitoring/grafana-datasources.yaml
+  - name: grafana-dashboard-provider
+    files:
+      - dashboards.yaml=monitoring/grafana-dashboards.yaml
+  - name: grafana-dashboards
+    files:
+      - mediatool.json=monitoring/mediatool-dashboard.json
+
+# Local demo only: dashboards are viewable without login; this admin login is for editing.
+# Change it before running anywhere other people can reach.
+secretGenerator:
+  - name: grafana-admin
+    literals:
+      - password=mediatool-local-admin

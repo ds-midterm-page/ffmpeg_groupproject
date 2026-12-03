@@ -1,0 +1,85 @@
+# MediaTool web app. One replica: download jobs and Blazor sessions live in memory.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mediatool
+  labels:
+    app.kubernetes.io/name: mediatool
+    app.kubernetes.io/part-of: mediatool
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mediatool
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mediatool
+        app.kubernetes.io/part-of: mediatool
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1654   # the "app" user of the .NET images
+        runAsGroup: 1654
+        fsGroup: 1654
+      containers:
+        - name: mediatool
+          # Built locally: docker build --target final -t mediatool:local .
+          image: mediatool:local
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 5080
+          env:
+            - name: ASPNETCORE_URLS
+              value: http://+:5080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            # Per-job download folders and yt-dlp's self-unpacking need a writable, executable /tmp.
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mediatool
+  labels:
+    app.kubernetes.io/name: mediatool
+    app.kubernetes.io/part-of: mediatool
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: mediatool
+  ports:
+    - name: http
+      port: 5080
+      targetPort: http
+      nodePort: 30080   # http://localhost:30080 on Docker Desktop
