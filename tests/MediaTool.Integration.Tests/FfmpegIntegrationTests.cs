@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using FFMpegCore;
 using FluentAssertions;
+using MediaTool.Core.Trim;
 using MediaTool.Media;
 using Microsoft.Extensions.Options;
 
@@ -54,6 +55,27 @@ public sealed class FfmpegIntegrationTests : IDisposable
         probe.PrimaryAudioStream!.CodecName.Should().Be("mp3");
         probe.PrimaryAudioStream.BitRate.Should().BeInRange(180_000, 200_000);
         probe.Duration.TotalSeconds.Should().BeApproximately(2, 0.15);
+    }
+
+    [SkippableFact]
+    public async Task Trim_keeps_only_the_chosen_part_and_lasts_end_minus_start()
+    {
+        Skip.IfNot(Tools.OnPath("ffmpeg") && Tools.OnPath("ffprobe"), "ffmpeg/ffprobe not on PATH.");
+
+        var clip = Path.Combine(_folder, "media.mp4");
+        await MakeClipWithSoundAsync(clip);
+        var original = await FFProbe.AnalyseAsync(clip);
+        var range = TrimRange.Create(TimeSpan.FromSeconds(0.5), TimeSpan.FromSeconds(1.7), original.Duration);
+
+        var runner = new FfmpegRunner(Options.Create(new FfmpegOptions()));
+        await runner.TrimAsync(clip, range, CancellationToken.None);
+
+        var probe = await FFProbe.AnalyseAsync(clip);
+        probe.Duration.TotalSeconds.Should().BeApproximately(range.Length.TotalSeconds, 0.1);
+        probe.PrimaryVideoStream.Should().NotBeNull();
+        probe.PrimaryVideoStream!.Width.Should().Be(320);
+        probe.PrimaryAudioStream.Should().NotBeNull("the sound is cut together with the picture");
+        Directory.GetFiles(_folder).Should().ContainSingle("the temporary copy replaces the original");
     }
 
     private static async Task MakeClipWithSoundAsync(string path)

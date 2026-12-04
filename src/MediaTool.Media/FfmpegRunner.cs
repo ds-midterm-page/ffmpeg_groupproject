@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Text;
 using MediaTool.Core.Download;
+using MediaTool.Core.Trim;
 using Microsoft.Extensions.Options;
 
 namespace MediaTool.Media;
@@ -27,6 +28,10 @@ public interface IFfmpegRunner
     /// <summary>Encodes the file's first audio stream to "&lt;name&gt;.mp3" next to it and deletes the original.</summary>
     /// <exception cref="FfmpegException">ffmpeg failed.</exception>
     Task ConvertToMp3Async(string path, int kbps, CancellationToken cancellationToken);
+
+    /// <summary>Keeps only <paramref name="range"/> of the video (frame accurate), replacing the file in place.</summary>
+    /// <exception cref="FfmpegException">ffmpeg failed.</exception>
+    Task TrimAsync(string path, TrimRange range, CancellationToken cancellationToken);
 }
 
 /// <summary>ffmpeg ran but failed. <see cref="StandardError"/> is for the log, never for the user.</summary>
@@ -75,6 +80,24 @@ public sealed class FfmpegRunner(IOptions<FfmpegOptions> options) : IFfmpegRunne
             }
 
             File.Move(temp, mp3, overwrite: true);
+        }
+        finally
+        {
+            if (File.Exists(temp))
+            {
+                File.Delete(temp);
+            }
+        }
+    }
+
+    public async Task TrimAsync(string path, TrimRange range, CancellationToken cancellationToken)
+    {
+        var full = Path.GetFullPath(path);
+        var temp = Path.Combine(Path.GetDirectoryName(full)!, "trim-" + Guid.NewGuid().ToString("N") + Path.GetExtension(full));
+        try
+        {
+            await RunAsync(FfmpegArguments.Trim(full, temp, range), cancellationToken);
+            File.Move(temp, full, overwrite: true);
         }
         finally
         {
