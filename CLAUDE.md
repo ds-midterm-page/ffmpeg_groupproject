@@ -60,9 +60,10 @@ tests/
 3. [x] Metadata + preview — yt-dlp wrapper, parse title/duration/thumbnail/formats from fixtures
 4. [x] Format picker — resolutions ≤1280 + audio-only, 50 MB size check
 5. [x] Download job — background queue, progress in UI; integration test: 720p MP4 verified with ffprobe
-6. [ ] Trim timeline — time math tests; ffmpeg trim; ffprobe duration == end − start (±0.1 s)
-7. [ ] Presets — preset → ffmpeg argument builder; reject malformed presets and injection attempts
+6. [ ] Trim timeline — time math tests; ffmpeg trim; ffprobe duration == end − start (±0.1 s) _(done: `TrimRange`, `FfmpegArguments.Trim`, `IFfmpegRunner.TrimAsync` + integration test; still to do: timeline UI)_
+7. [x] Presets — preset → ffmpeg argument builder; reject malformed presets and injection attempts
 8. [ ] Cleanup + polish — temp file cleanup, friendly errors, single-exe publish
 9. [x] Telegram sticker converter: static PNG/WEBP with alpha, WEBM VP9 ≤3 s / ≤256 KB, upload UI and optional Python bot. See STICKERS.md.
+10. [x] Reels page (`/reels`): paste a link, then either the best video with sound (≤50 MB) or the best MP3 (320 kbps, lower if the file would pass 50 MB). Logic in `ReelChoice` (Core).
 
 Mark milestones done here as they are completed.
