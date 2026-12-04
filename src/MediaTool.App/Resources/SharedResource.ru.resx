@@ -85,4 +85,10 @@
   <data name="Simple.SaveFallback" xml:space="preserve"><value>Если скачивание не началось, нажмите здесь.</value></data>
   <data name="Simple.TooLarge" xml:space="preserve"><value>Это видео слишком длинное (файл получится больше 50 МБ).</value></data>
   <data name="Simple.Quality" xml:space="preserve"><value>Качество: {0}</value></data>
+  <data name="Nav.Reels" xml:space="preserve"><value>Рилсы и музыка</value></data>
+  <data name="Reels.Hint" xml:space="preserve"><value>Вставьте ссылку на рилс и сохраните видео или только музыку.</value></data>
+  <data name="Reels.VideoButton" xml:space="preserve"><value>Скачать рилс</value></data>
+  <data name="Reels.MusicButton" xml:space="preserve"><value>Скачать музыку (MP3)</value></data>
+  <data name="Reels.DoneMusic" xml:space="preserve"><value>Готово! MP3 в папке «Загрузки».</value></data>
+  <data name="Reels.NoMusic" xml:space="preserve"><value>Не удалось сделать MP3 из этой ссылки (нет звука или файл получится больше 50 МБ).</value></data>
 </root>

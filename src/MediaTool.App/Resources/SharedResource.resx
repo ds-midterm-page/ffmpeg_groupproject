@@ -85,4 +85,10 @@
   <data name="Simple.SaveFallback" xml:space="preserve"><value>If the download did not start, click here.</value></data>
   <data name="Simple.TooLarge" xml:space="preserve"><value>This video is too long to download here (the file would be over 50 MB).</value></data>
   <data name="Simple.Quality" xml:space="preserve"><value>Quality: {0}</value></data>
+  <data name="Nav.Reels" xml:space="preserve"><value>Reels &amp; music</value></data>
+  <data name="Reels.Hint" xml:space="preserve"><value>Paste a reel link, then save the video or just the music.</value></data>
+  <data name="Reels.VideoButton" xml:space="preserve"><value>Download reel</value></data>
+  <data name="Reels.MusicButton" xml:space="preserve"><value>Download music (MP3)</value></data>
+  <data name="Reels.DoneMusic" xml:space="preserve"><value>Done! The MP3 is in your Downloads folder.</value></data>
+  <data name="Reels.NoMusic" xml:space="preserve"><value>Could not make an MP3 from this link (no sound, or the file would be over 50 MB).</value></data>
 </root>

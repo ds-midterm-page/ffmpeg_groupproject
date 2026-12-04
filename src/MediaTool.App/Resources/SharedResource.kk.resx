@@ -85,4 +85,10 @@
   <data name="Simple.SaveFallback" xml:space="preserve"><value>Жүктеу басталмаса, осында басыңыз.</value></data>
   <data name="Simple.TooLarge" xml:space="preserve"><value>Бұл бейне тым ұзақ (файл 50 МБ-тан үлкен болады).</value></data>
   <data name="Simple.Quality" xml:space="preserve"><value>Сапасы: {0}</value></data>
+  <data name="Nav.Reels" xml:space="preserve"><value>Reels және музыка</value></data>
+  <data name="Reels.Hint" xml:space="preserve"><value>Рилс сілтемесін қойып, бейнені немесе тек музыканы сақтаңыз.</value></data>
+  <data name="Reels.VideoButton" xml:space="preserve"><value>Рилсты жүктеу</value></data>
+  <data name="Reels.MusicButton" xml:space="preserve"><value>Музыканы жүктеу (MP3)</value></data>
+  <data name="Reels.DoneMusic" xml:space="preserve"><value>Дайын! MP3 «Жүктеулер» қалтасында.</value></data>
+  <data name="Reels.NoMusic" xml:space="preserve"><value>Бұл сілтемеден MP3 жасау мүмкін болмады (дыбыс жоқ немесе файл 50 МБ-тан үлкен болады).</value></data>
 </root>

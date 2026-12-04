@@ -1,0 +1,116 @@
+/* Reels: large text and two big, high-contrast buttons. */
+.simple {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 16px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.25rem;
+    color: #1d1d1f;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 2.2rem;
+}
+
+.hint {
+    margin: 0 0 24px;
+    color: #3c4043;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input {
+    padding: 16px 18px;
+    font-size: 1.25rem;
+    border: 2px solid #9aa0a6;
+    border-radius: 12px;
+}
+
+input:focus {
+    outline: 3px solid #1a73e8;
+    border-color: #1a73e8;
+}
+
+button {
+    padding: 20px 24px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    border: 0;
+    border-radius: 14px;
+    background: #188038;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:disabled {
+    background: #a8c7b2;
+    cursor: default;
+}
+
+button:not(:disabled):hover {
+    background: #12692d;
+}
+
+button.music {
+    background: #1a56c4;
+}
+
+button.music:disabled {
+    background: #a9bfe8;
+}
+
+button.music:not(:disabled):hover {
+    background: #123f92;
+}
+
+.state {
+    margin-top: 28px;
+}
+
+.title {
+    font-weight: 600;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    margin: 10px 0;
+}
+
+.progress {
+    height: 22px;
+    border-radius: 11px;
+    background: #e8eaed;
+    overflow: hidden;
+}
+
+.progress .bar {
+    height: 100%;
+    background: #188038;
+    transition: width 0.3s ease;
+}
+
+.done {
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: #e6f4ea;
+    color: #0d652d;
+    font-weight: 700;
+}
+
+.error {
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: #fce8e6;
+    color: #a50e0e;
+}
+
+.quality {
+    color: #5f6368;
+    font-size: 1rem;
+}
